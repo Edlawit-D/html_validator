@@ -71,7 +71,7 @@ def is_valid_HTML(html):
                 line+=html[index : html.find("-->", index+4)+3].count("\n")
                 index=html.find("-->", index+4)+3
                 continue
-            if (html[index:index+9].lower()=="<!doctype>"):
+            if (html[index:index+9].lower()=="<!doctype"):
                 if html.find(">",index+9)!=-1:
                     parts=html[index+2 :html.find(">",index+9)].strip().split()
                     if len(parts) !=2 or parts[0].lower()!="doctype" or parts[1].lower()!="html" or state!="START":
@@ -87,7 +87,7 @@ def is_valid_HTML(html):
             if j<n and html[j]=="/":#checking if it is closing tag
                 is_closing=True
                 j+=1
-                name_start=j
+            name_start=j
             while j<n and (html[j].isalnum() or html[j] in "-_"):
                 j+=1
             tag_name=html[name_start:j].lower()
@@ -181,9 +181,27 @@ def is_valid_HTML(html):
     if not stack.is_empty():
         unclosed_tag, open_line= stack.peek() 
         return f"Line {open_line}: unclosed tag <{unclosed_tag}>."
-    if state != "AFTER_HTML":
+    if state != "AFTER HTML BEFORE ALL":
         return "line 1:incomplete HTML document structure."
     return "VALID HTML"
+
+if __name__=='__main__': 
+    if len(sys.argv) !=2:
+        print("how to use: python python file name.py html file.html")
+        sys.exit(1)
+    file_path=sys.argv[1]
+    if not file_path.lower().endswith(".html"):
+        print("Error: File must be in .html extension.")
+        sys.exit(1)
+        
+    try:
+        with open(file_path,'r',encoding='utf-8') as file:
+            html_content = file.read()
+    except Exception as e:
+        print(f"error: could not open or read '{file_path}':{e}")
+        sys.exit(1)
+    
+    print(is_valid_HTML(html_content))
             
 
 
