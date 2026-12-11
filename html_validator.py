@@ -2,8 +2,8 @@ import sys#to have the system run with the file we will be giving when we call i
 class Stack:
     def __init__(self):
         self.container= []
-    def push(self,value):
-        self.container.append(value)
+    def push(self,tag_name, line):
+        self.container.append((tag_name, line))
     def pop(self):
         if self.is_empty():
             return None
@@ -159,7 +159,7 @@ def is_valid_HTML(html):
                         return f"Line {before}: {tag_name} not allowed to be used outside <head> or <body>."
                     if tag_name not in {"br","hr","img","meta","link","input"}:
                         if is_self_closing:
-                            return f"line {before}: requiring a separate clsosing tag <{tag_name}>."
+                            return f"line {before}: requiring a separate closing tag <{tag_name}>."
                         stack.push(tag_name, before)
             index=j+1 
         
