@@ -67,7 +67,7 @@ def is_valid_HTML(html):
             before=line
             if html.startswith("<!--",index):#search for "-->" starting from index+4 cause "<!--" has four characters and we want it to search starting from the end of it
                 if (html.find("-->", index+4)==-1):
-                    return f"error at line {line}, unclosed comment."
+                    return f"line {line}: unclosed comment."
                 line+=html[index : html.find("-->", index+4)+3].count("\n")
                 index=html.find("-->", index+4)+3
                 continue
